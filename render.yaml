@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: smart-menu
+    runtime: node
+    plan: starter
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /ready
+    autoDeploy: true
+    disk:
+      name: smartmenu-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SMARTMENU_DB_PATH
+        value: /var/data/smartmenu.db
+      - key: SMARTMENU_UPLOADS_DIR
+        value: /var/data/uploads
+      - key: APP_URL
+        sync: false
+      - key: INITIAL_OWNER_PASSWORD
+        sync: false

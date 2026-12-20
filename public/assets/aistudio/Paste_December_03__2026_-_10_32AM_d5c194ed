@@ -1,0 +1,1151 @@
+# SMART MENU — COMPLETE RESTAURANT SETTINGS & CUSTOMIZATION SYSTEM
+## Master Implementation Prompt
+
+### 1. PROJECT OBJECTIVE
+
+I want to transform the existing Smart Menu application into a configurable restaurant management platform.
+
+Each restaurant using Smart Menu must be able to customize its own digital experience, menu, branding, ordering behavior, tables, QR codes, kitchen operations, staff permissions and business settings.
+
+The system must support different business types, especially:
+
+- Coffee shops
+- Restaurants
+- Fast-food businesses
+- Ice cream shops
+- Bakeries
+- Other food and beverage businesses
+
+The most important requirement:
+
+**Every restaurant must have its own independent settings, and the customer-facing Guest Menu must automatically reflect the configuration of the restaurant whose QR code was scanned.**
+
+The restaurant owner must be able to configure everything through the Admin Settings interface without needing a developer to modify the application.
+
+This is an extension of the existing Smart Menu application, not a complete rewrite.
+
+---
+
+# 2. IMPORTANT IMPLEMENTATION RULES
+
+Before writing code:
+
+1. Inspect the actual project files available in the current workspace.
+2. Identify the existing frontend architecture, backend architecture, database schema and API structure.
+3. Identify the current Admin, Guest Menu, Kitchen, Floor and Overview interfaces.
+4. Inspect existing restaurant, product, category, table, order and staff models.
+5. Identify which settings and features already exist.
+6. Reuse existing functionality whenever possible.
+7. Identify missing functionality before proposing new implementation.
+
+Do not:
+
+- Invent existing components or API endpoints.
+- Duplicate existing business logic.
+- Create a second frontend or backend.
+- Replace the existing authentication system.
+- Rebuild the QR code system unnecessarily.
+- Break existing order processing.
+- Introduce unnecessary dependencies.
+- Modify database schema without explaining the required migration.
+- Add features outside the requested scope without approval.
+- Use Git, GitHub, repository-management commands, branches or commits.
+- Claim that a feature works unless it has actually been tested.
+
+If the project files or permissions are unavailable, clearly explain the limitation and request the specific files or access required.
+
+Before editing, provide:
+- Existing architecture summary.
+- Existing features and missing features.
+- Proposed implementation plan.
+- Exact files expected to change.
+- Database changes, if any.
+- Testing strategy.
+
+Wait for my approval before modifying files.
+
+---
+
+# 3. SETTINGS DASHBOARD ARCHITECTURE
+
+Create a professional Settings section inside the existing Admin dashboard.
+
+The Settings interface should have a sidebar with the following groups:
+
+## A. General Settings
+- Restaurant Profile
+- Business Type
+- Business Hours
+- Languages
+- Currency
+- Regional Settings
+
+## B. Customer Experience
+- Menu Appearance
+- Menu Configuration
+- Ordering Options
+- Customer Information
+- Customer Experience Preview
+
+## C. Restaurant Operations
+- Tables and QR Codes
+- Kitchen Settings
+- Notifications
+- Staff and Permissions
+
+## D. Business Settings
+- Tax and Service Fees
+- Promotions
+- Loyalty Program
+- Receipts and Order Information
+
+Use the existing UI design system and components wherever possible.
+
+The interface must be modern, clean, responsive and consistent with the current Smart Menu dashboard.
+
+Use clear labels, descriptions, forms, switches, selectors, previews and save actions.
+
+Do not place all settings on one excessively long page.
+
+Each settings section should have a clear purpose and independent save behavior where appropriate.
+
+---
+
+# 4. RESTAURANT PROFILE SETTINGS
+
+Create a Restaurant Profile page.
+
+Allow the owner to configure:
+
+### Basic Information
+- Restaurant name
+- Business type
+- Restaurant description
+- Logo
+- Cover image
+- Phone number
+- Email
+- Address
+- Website
+- Social media links
+
+### Public Information
+- Display restaurant name in Guest Menu
+- Display restaurant description
+- Display address
+- Display phone number
+- Display social media links
+- Custom welcome message
+- Optional announcement message
+
+### Restaurant Status
+- Active
+- Temporarily closed
+- Permanently inactive, if supported by the existing business lifecycle
+
+The public Guest Menu must reflect the current restaurant profile settings.
+
+Do not expose private business information to customers.
+
+---
+
+# 5. BUSINESS TYPE AND RESTAURANT PRESETS
+
+Create a Business Type configuration.
+
+Available presets:
+
+1. Coffee Shop
+2. Restaurant
+3. Fast Food
+4. Ice Cream Shop
+5. Bakery
+6. Custom
+
+When the owner creates a restaurant or changes its business type, Smart Menu should propose an appropriate default configuration.
+
+Important:
+
+Presets are starting configurations, not restrictions.
+
+Owners must be able to customize categories, products, options, labels and layouts afterward.
+
+## Coffee Shop preset
+
+Suggested categories:
+
+- Espresso
+- Coffee
+- Iced Coffee
+- Tea
+- Hot Drinks
+- Fresh Juice
+- Smoothies
+- Breakfast
+- Pastries
+- Desserts
+- Sandwiches
+
+Suggested product options:
+
+- Small / Medium / Large
+- Hot / Iced
+- Regular / Decaf
+- Extra espresso shot
+- Milk type
+- Sugar level
+- Syrup
+- Whipped cream
+- Additional toppings
+
+## Restaurant preset
+
+Suggested categories:
+
+- Starters
+- Main Courses
+- Grills
+- Salads
+- Pasta
+- Pizza
+- Desserts
+- Drinks
+
+Suggested options:
+
+- Portion size
+- Side dishes
+- Cooking preference, where appropriate
+- Sauces
+- Extras
+- Dietary information
+
+## Fast Food preset
+
+Suggested categories:
+
+- Burgers
+- Sandwiches
+- Pizza
+- Tacos
+- Chicken
+- Fries
+- Combos
+- Drinks
+- Desserts
+
+Suggested options:
+
+- Meal size
+- Drink choice
+- Sauce selection
+- Additional ingredients
+- Combo upgrades
+
+## Ice Cream Shop preset
+
+Suggested categories:
+
+- Ice Cream
+- Gelato
+- Sundaes
+- Milkshakes
+- Waffles
+- Toppings
+- Cold Drinks
+
+Suggested options:
+
+- Number of scoops
+- Flavor selection
+- Cup or cone
+- Toppings
+- Sauces
+- Portion size
+
+## Bakery preset
+
+Suggested categories:
+
+- Bread
+- Croissants
+- Pastries
+- Cakes
+- Cookies
+- Sandwiches
+- Hot Drinks
+- Cold Drinks
+
+The preset system should not automatically overwrite an existing restaurant's menu when its business type changes.
+
+Show a confirmation and preview of the proposed changes first.
+
+---
+
+# 6. APPEARANCE AND BRANDING SETTINGS
+
+Create a complete visual customization system.
+
+The owner should be able to customize the customer-facing Guest Menu.
+
+### Branding
+- Restaurant logo
+- Cover image
+- Primary color
+- Secondary color
+- Accent color
+- Background color
+- Text color
+
+### Theme
+- Light mode
+- Dark mode
+- Automatic theme, if supported
+
+### Typography
+- Available font choices
+- Heading typography
+- Body typography
+
+### Layout
+- Menu card style
+- Grid or list layout
+- Image display style
+- Category navigation style
+- Header layout
+- Logo position
+- Product information density
+
+### Customer Experience
+- Welcome message
+- Restaurant announcement
+- Show or hide product descriptions
+- Show or hide preparation time
+- Show or hide dietary labels
+- Show or hide product images
+- Show or hide product ratings, if implemented
+
+### Preview
+
+Provide a live preview of the customer Guest Menu.
+
+Changes should appear in the preview before saving.
+
+The preview must not accidentally change the live customer menu until the owner saves the configuration.
+
+After saving, the Guest Menu should display the new settings.
+
+Validate uploaded image formats and file sizes.
+
+Do not allow unsafe uploaded files.
+
+---
+
+# 7. MENU CONFIGURATION SETTINGS
+
+Create a Menu Configuration section.
+
+### Category Management
+Allow owners to:
+
+- Create categories
+- Edit categories
+- Delete categories, subject to existing product relationships
+- Reorder categories
+- Activate or deactivate categories
+- Upload category images
+- Change category names
+- Configure category descriptions
+
+### Product Management
+
+Allow owners to configure:
+
+- Product name
+- Product description
+- Product image
+- Price
+- Category
+- Preparation time
+- Availability
+- Featured status
+- Dietary labels
+- Product visibility
+
+### Product Availability
+
+Support:
+
+- Available
+- Temporarily unavailable
+- Out of stock
+- Scheduled availability, if supported
+
+An unavailable product must not be orderable by customers.
+
+The backend must validate availability during order submission, not only the frontend.
+
+### Product Variants
+
+Allow products to have variants such as:
+
+- Small
+- Medium
+- Large
+- Regular
+- Premium
+
+Each variant must have its own price where necessary.
+
+### Product Add-ons and Modifiers
+
+Support configurable product options:
+
+- Extra ingredients
+- Milk choices
+- Sugar levels
+- Syrups
+- Sauces
+- Toppings
+- Side dishes
+
+Modifier configuration should support:
+
+- Required or optional selection
+- Single or multiple selection
+- Minimum selection count
+- Maximum selection count
+- Additional price
+- Default selection, if applicable
+
+The backend must validate modifier selections and calculate final prices.
+
+Do not trust prices submitted by the customer frontend.
+
+---
+
+# 8. COFFEE SHOP ADVANCED CONFIGURATION
+
+This section is particularly important.
+
+Make Smart Menu suitable for real coffee shop operations.
+
+Support configurable drink options:
+
+### Temperature
+- Hot
+- Iced
+- Cold, if relevant
+
+### Cup Size
+- Small
+- Medium
+- Large
+
+### Milk Options
+- Whole milk
+- Skimmed milk
+- Lactose-free milk
+- Plant-based alternatives
+
+### Coffee Options
+- Single espresso
+- Double espresso
+- Extra shot
+- Decaffeinated
+
+### Sweetness
+- No sugar
+- Low sugar
+- Regular
+- Extra sugar
+
+### Syrups and Extras
+- Vanilla
+- Caramel
+- Hazelnut
+- Chocolate
+- Whipped cream
+- Additional toppings
+
+These are suggested defaults, not hardcoded universal choices.
+
+The restaurant owner must be able to add, edit, remove, reorder and price these options.
+
+The customer should only see options relevant to the selected product.
+
+For example:
+
+A cappuccino may support milk type, size and extra espresso.
+
+An iced latte may support size, ice level, milk type and syrup.
+
+A croissant should not display coffee temperature options.
+
+---
+
+# 9. ORDERING SETTINGS
+
+Create an Ordering Configuration page.
+
+Allow the owner to control:
+
+### Ordering Modes
+- Dine-in
+- Takeaway
+- Pickup
+- Other supported modes
+
+The owner can enable or disable each mode.
+
+Do not expose unsupported modes in the customer interface.
+
+### Order Behavior
+- Allow customers to add special instructions
+- Allow multiple orders per table
+- Configure order confirmation behavior
+- Configure minimum order amount
+- Configure estimated preparation time
+- Configure order cancellation rules
+- Configure whether customers can modify submitted orders
+
+Cancellation and modification rules must be enforced by the backend.
+
+### Customer Information
+
+Depending on the ordering mode, configure whether the customer must provide:
+
+- Name
+- Phone number
+- Pickup information
+
+Do not request unnecessary personal information.
+
+### Order Status Display
+
+Configure which customer-visible order statuses are displayed.
+
+Use the existing order state machine.
+
+Do not create a second order status system.
+
+---
+
+# 10. TABLES AND QR CODE SETTINGS
+
+Create a dedicated Tables and QR Codes settings section.
+
+### Table Management
+- Create tables
+- Edit table names or numbers
+- Activate and deactivate tables
+- Organize tables by area
+- View table status
+- Manage table sessions using the existing mechanism
+
+### QR Code Management
+- Generate QR codes
+- Preview QR codes
+- Download QR codes
+- Print QR codes
+- Generate QR codes in bulk, if supported
+- Regenerate or revoke QR tokens securely
+
+### QR Configuration
+
+Each QR code must lead to the correct public customer menu and table context.
+
+Do not expose private identifiers or trust frontend-supplied restaurant and table IDs.
+
+Preserve the existing QR security architecture.
+
+A valid QR for restaurant B must open restaurant B's public menu and table context.
+
+Staff authorization and customer table-session authorization must remain separate.
+
+---
+
+# 11. BUSINESS HOURS AND PRODUCT SCHEDULING
+
+Create Business Hours settings.
+
+Allow configuration of:
+
+- Opening time
+- Closing time
+- Working days
+- Break periods
+- Different schedules for different days
+- Temporary closures
+- Holiday schedules
+
+Support overnight schedules where necessary.
+
+Allow products or categories to have availability schedules.
+
+Examples:
+
+- Breakfast menu: 07:00–11:00
+- Lunch menu: 11:30–15:00
+- Happy hour: 16:00–18:00
+
+Use the restaurant's configured timezone.
+
+The backend must enforce availability consistently.
+
+If the restaurant is closed, display the appropriate customer-facing status and apply the configured ordering policy.
+
+---
+
+# 12. KITCHEN SETTINGS
+
+Create a Kitchen Configuration page.
+
+### Preparation Stations
+
+Allow the owner to create stations such as:
+
+- Coffee Station
+- Hot Drinks
+- Cold Drinks
+- Food Preparation
+- Desserts
+
+### Product Routing
+
+Allow products or categories to be assigned to preparation stations.
+
+Example:
+
+- Cappuccino → Coffee Station
+- Fresh Juice → Cold Drinks
+- Burger → Food Preparation
+- Cheesecake → Desserts
+
+### Kitchen Display
+
+Allow configuration of:
+
+- Sound alerts
+- New order notifications
+- Order priority display
+- Preparation time visibility
+- Completed order behavior
+- Station filtering
+
+Do not duplicate or replace existing Kitchen order processing.
+
+Ensure each order item is routed correctly.
+
+---
+
+# 13. NOTIFICATION SETTINGS
+
+Create a Notifications page.
+
+Allow the owner to configure:
+
+- New order alerts
+- Accepted order alerts
+- Preparing order alerts
+- Ready order alerts
+- Cancelled order alerts
+- Sound notifications
+- Notification volume
+- Browser notification behavior, where supported
+
+Differentiate between:
+
+- Kitchen notifications
+- Waiter notifications
+- Manager notifications
+- Customer notifications
+
+Respect browser permissions and notification availability.
+
+Do not claim that browser notifications work when permission is denied or unsupported.
+
+---
+
+# 14. STAFF AND PERMISSIONS SETTINGS
+
+Create a Staff Management page.
+
+Allow authorized managers to:
+
+- Add employees
+- Edit staff information
+- Activate or deactivate accounts
+- Assign roles
+- Reset passwords through the existing secure process
+
+Suggested roles:
+
+### Owner
+Full access to restaurant settings and operations.
+
+### Manager
+Operational management and selected business settings.
+
+### Waiter
+Floor management and permitted order operations.
+
+### Kitchen Staff
+Kitchen order management.
+
+### Administrator
+Platform-level administration, according to the existing authorization architecture.
+
+Important:
+
+Restaurant roles and platform administrator permissions must remain separate.
+
+Use server-side authorization for every protected action.
+
+Do not rely on hiding buttons in the frontend as a security measure.
+
+---
+
+# 15. CURRENCY, TAX AND SERVICE FEES
+
+Create a Business Configuration page.
+
+### Currency
+Allow the owner to select an available currency.
+
+Suggested options:
+
+- TND
+- EUR
+- USD
+
+The currency must be displayed consistently in:
+
+- Customer menu
+- Product prices
+- Cart
+- Orders
+- Receipts
+- Reports
+
+Do not silently change stored monetary values when currency settings change.
+
+### Tax
+Allow configuration of applicable tax rates.
+
+### Service Fees
+Allow configuration of optional service fees.
+
+### Price Display
+- Display prices including tax
+- Display prices excluding tax, where legally appropriate
+- Configure decimal precision
+
+Ensure monetary calculations use safe decimal or integer-minor-unit arithmetic.
+
+Do not use floating-point arithmetic for authoritative financial calculations.
+
+Do not invent tax rates. The restaurant owner must configure rates appropriate to their jurisdiction.
+
+---
+
+# 16. PROMOTIONS AND OFFERS
+
+Create a Promotions section.
+
+Allow the owner to configure:
+
+- Promotional offers
+- Discount percentage
+- Fixed discount
+- Start date
+- End date
+- Applicable products
+- Applicable categories
+- Minimum order amount
+- Promotion activation
+
+Examples:
+
+- Coffee + croissant breakfast combo
+- Happy Hour
+- Buy two drinks, get a discount
+- Seasonal offers
+
+The backend must validate promotion eligibility and calculate discounts.
+
+Do not allow the frontend to determine the final payable amount.
+
+Avoid stacking discounts unless explicitly configured.
+
+---
+
+# 17. LOYALTY PROGRAM
+
+Treat loyalty as an optional future-ready feature.
+
+Potential configuration:
+
+- Enable or disable loyalty
+- Points earned per purchase
+- Reward threshold
+- Available rewards
+- Reward expiration
+- Customer eligibility
+
+Do not implement a fake points system or store loyalty data only in frontend state.
+
+If loyalty requires customer accounts or additional personal information, explain the architecture and privacy implications before implementation.
+
+This feature may be deferred if it exceeds the current MVP scope.
+
+---
+
+# 18. RECEIPTS AND ORDER INFORMATION
+
+Allow the owner to configure:
+
+- Restaurant name on receipts
+- Logo
+- Address
+- Phone number
+- Order number
+- Table number
+- Order date and time
+- Selected items
+- Quantities
+- Modifiers
+- Subtotals
+- Taxes
+- Service fees
+- Discounts
+- Total amount
+- Footer message
+
+Preserve accurate order snapshots.
+
+Changing restaurant settings must not modify historical order records.
+
+---
+
+# 19. MULTI-TENANT SETTINGS ISOLATION
+
+This is a critical requirement.
+
+Every restaurant must have independent configuration.
+
+Restaurant A must never see or modify Restaurant B's settings.
+
+Verify:
+
+- Every settings record belongs to the correct restaurant.
+- Every settings read is scoped to the authenticated restaurant.
+- Every settings update validates restaurant ownership and permissions.
+- Restaurant A cannot modify Restaurant B's branding.
+- Restaurant A cannot change Restaurant B's currency or taxes.
+- Restaurant A cannot modify Restaurant B's ordering rules.
+- Restaurant A cannot manage Restaurant B's QR codes.
+- Restaurant A cannot change Restaurant B's staff permissions.
+
+Use the existing tenant-isolation architecture.
+
+Do not trust a restaurantId supplied by the frontend without authorization checks.
+
+Settings must be enforced server-side wherever they affect ordering, security, pricing or operations.
+
+---
+
+# 20. SETTINGS DATA MODEL AND API DESIGN
+
+Before creating or changing database tables, inspect the current schema.
+
+Propose a data model that minimizes unnecessary complexity.
+
+Potential settings domains:
+
+- RestaurantProfile
+- RestaurantPreferences
+- MenuAppearance
+- OrderingConfiguration
+- BusinessHours
+- KitchenConfiguration
+- NotificationConfiguration
+- CurrencyConfiguration
+- TaxConfiguration
+- ProductModifiers
+- ProductAvailabilitySchedule
+
+These are conceptual domains, not mandatory new database tables.
+
+Use existing models if they already provide the required functionality.
+
+Avoid creating one enormous JSON object for every setting without considering validation, relationships and querying needs.
+
+For each proposed setting, define:
+
+- Data type
+- Default value
+- Validation rules
+- Restaurant ownership
+- Whether it is public or private
+- Whether it affects backend behavior
+- Whether historical orders must preserve a snapshot
+
+API design must follow existing project conventions.
+
+All sensitive settings updates must be authenticated and authorized.
+
+---
+
+# 21. CUSTOMER GUEST MENU INTEGRATION
+
+This is one of the most important requirements.
+
+The customer Guest Menu must dynamically use the restaurant's saved configuration.
+
+Examples:
+
+If the restaurant changes its logo, the Guest Menu displays the new logo.
+
+If the restaurant changes its primary color, the Guest Menu uses the new color.
+
+If the restaurant disables a category, customers must not see that category.
+
+If the restaurant marks a product unavailable, customers must not be able to order it.
+
+If the restaurant changes its language settings, the enabled languages must be reflected in the Guest Menu.
+
+If the restaurant enables product customization, the appropriate modifiers appear when customers select the product.
+
+If the restaurant disables online ordering, the customer interface must reflect that state.
+
+If the restaurant changes business hours, the customer interface must reflect the restaurant's availability.
+
+The backend must remain authoritative for all security-sensitive and financial rules.
+
+Do not make the Guest Menu depend on staff-only APIs.
+
+Do not expose private settings through public endpoints.
+
+Only expose the minimum public configuration required to render the customer menu.
+
+---
+
+# 22. SETTINGS UX REQUIREMENTS
+
+Make the settings experience easy for a non-technical coffee shop owner.
+
+Use:
+
+- Clear section names
+- Short descriptions
+- Helpful examples
+- Logical grouping
+- Form validation
+- Save buttons
+- Cancel buttons
+- Loading indicators
+- Success feedback
+- Error feedback
+- Confirmation dialogs for destructive actions
+- Unsaved changes warnings
+
+Use appropriate controls:
+
+- Switches for enable/disable options
+- Selectors for predefined choices
+- Color pickers for branding
+- Time pickers for schedules
+- Image upload for logos and covers
+- Drag-and-drop or reorder controls where supported
+
+Avoid excessive forms.
+
+Group related settings together.
+
+Make important changes previewable before saving.
+
+Do not save partially invalid settings.
+
+---
+
+# 23. PERFORMANCE AND RELIABILITY
+
+Ensure:
+
+- Settings are loaded efficiently.
+- Repeated unnecessary API requests are avoided.
+- Settings are cached only when appropriate.
+- Changes invalidate relevant caches.
+- Customer menus do not display stale availability or pricing.
+- Failed settings updates do not leave the interface in a false success state.
+- Concurrent settings updates do not silently overwrite important changes.
+- Public menu configuration does not expose sensitive information.
+
+Use existing caching and background processing infrastructure where available.
+
+Do not introduce Redis, queues or new services solely for simple settings.
+
+---
+
+# 24. TESTING AND ACCEPTANCE CRITERIA
+
+Test the complete functionality.
+
+### Restaurant profile
+- Owner updates restaurant name.
+- Owner changes logo.
+- Owner changes cover image.
+- Customer menu reflects saved changes.
+
+### Branding
+- Color changes work.
+- Theme changes work.
+- Preview works.
+- Unsaved changes do not affect the live menu.
+
+### Menu
+- Category creation works.
+- Category reordering works.
+- Product availability works.
+- Product modifiers work.
+- Final prices are calculated server-side.
+
+### Coffee shop options
+- Hot and iced options work.
+- Size selection works.
+- Milk selection works.
+- Extra espresso works.
+- Syrup pricing works.
+- Irrelevant options are not shown for unrelated products.
+
+### Ordering
+- Dine-in and takeaway follow configured rules.
+- Customer notes follow configuration.
+- Order submission respects availability.
+- Historical order prices remain unchanged.
+
+### QR and tables
+- Correct QR opens the correct restaurant.
+- Correct table context is established.
+- Invalid or expired QR is handled correctly.
+- Tenant boundaries remain enforced.
+
+### Business hours
+- Working days are respected.
+- Break periods are respected.
+- Scheduled menus work.
+- Closed restaurant behavior works.
+
+### Kitchen
+- Product routing works.
+- Station filtering works.
+- Notifications follow configuration.
+
+### Staff
+- Permissions are enforced server-side.
+- Unauthorized staff cannot change restricted settings.
+- Restaurant A cannot modify Restaurant B's configuration.
+
+### Responsive design
+Test:
+- Mobile
+- Tablet
+- Desktop
+
+Use the testing framework already present in the project.
+
+Do not add a new testing framework without approval.
+
+If automated tests are unavailable, provide exact manual test procedures.
+
+Report which tests were actually executed and their results.
+
+---
+
+# 25. IMPLEMENTATION PRIORITIES
+
+Do not implement all features at once.
+
+Divide the implementation into phases.
+
+## Phase 1 — Essential MVP Settings
+
+Implement first:
+
+1. Restaurant Profile
+2. Business Type and Presets
+3. Branding and Appearance
+4. Menu Configuration
+5. Product Availability
+6. Currency
+7. Business Hours
+8. Ordering Configuration
+9. Tables and QR Configuration
+
+These settings must work end-to-end with the existing Guest Menu and backend.
+
+## Phase 2 — Coffee Shop and Operational Features
+
+Implement:
+
+1. Product Modifiers
+2. Coffee Customization
+3. Extras and Combos
+4. Kitchen Stations
+5. Notification Configuration
+6. Staff and Permissions
+7. Tax and Service Fees
+8. Receipts
+
+## Phase 3 — Advanced Business Features
+
+Implement:
+
+1. Promotions
+2. Happy Hour
+3. Scheduled Menus
+4. Loyalty Program
+5. Customer Feedback
+6. Advanced Business Analytics
+
+Do not start a new phase until the previous phase has been tested and approved.
+
+---
+
+# 26. FINAL EXPECTED RESULT
+
+The final Smart Menu platform must allow a coffee shop owner to:
+
+1. Open Admin Settings.
+2. Select Coffee Shop as the business type.
+3. Automatically receive a suggested coffee shop configuration.
+4. Upload the restaurant logo and cover image.
+5. Customize colors and menu appearance.
+6. Create and organize menu categories.
+7. Add coffee products and prices.
+8. Configure sizes, milk types, sugar, syrups and extras.
+9. Configure business hours.
+10. Manage tables and QR codes.
+11. Configure ordering behavior.
+12. Configure kitchen stations.
+13. Manage staff permissions.
+14. Save all settings.
+15. Preview the customer menu.
+16. See all saved configurations reflected in the live customer Guest Menu.
+
+The result should be a flexible, multi-tenant restaurant platform, not a hardcoded coffee shop application.
+
+Different restaurants must be able to use Smart Menu with different configurations without affecting one another.
+
+### FINAL INSTRUCTION
+
+Start with a read-only audit of the actual available project files.
+
+Identify existing functionality and missing functionality.
+
+Then present the proposed architecture, implementation phases, exact files to modify, database changes and test plan.
+
+Do not modify files until I explicitly approve the implementation plan.
+
+Do not claim completion without actual implementation and verification.

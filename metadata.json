@@ -1,0 +1,8 @@
+{
+  "name": "Smart Menu",
+  "description": "Multi-tenant coffee shop QR ordering, barista queue, counter service, and administration platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
